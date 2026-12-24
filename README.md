@@ -1,9 +1,31 @@
-# Buğra Coşkuntuna — QA Engineer
+# QA portfolio
 
-My public portfolio presents my QA experience in Turkish and English, plus links to practical automation samples. The static site is hosted with GitHub Pages:
+Buğra Coşkuntuna'nın portfolyo sitesi ve siteyi kontrol eden Playwright testleri.
 
-**https://snny-cyber.github.io/qa-portfolio/**
+Site: https://snny-cyber.github.io/qa-portfolio/
 
-The project examples are in [qa-automation-projects](https://github.com/SnnY-cyber/qa-automation-projects). Contact links point to my GitHub and LinkedIn profiles. Private phone and email details are intentionally not published here.
+`index.html` tek dosyadır. Yazı tipleri ve çizimler içindedir, dışarıdan bir şey yüklemez.
 
-The site is a small static HTML/CSS/JavaScript project; its language toggle runs in the browser and remembers the selection locally.
+## Testler
+
+| Dosya | Ne kontrol ediyor |
+|---|---|
+| `tests/bug-hunt.spec.ts` | Hata avındaki 6 hata bulunuyor mu, doğru girişte boşuna hata sayılıyor mu |
+| `tests/site.spec.ts` | Sayfa içi linkler, CV dosyaları, iki dil, axe erişilebilirlik taraması, yana taşma |
+| `tests/demos.spec.ts` | Case demoları, QA rehberi ve oyun |
+
+Her test masaüstü ve telefon boyutunda çalışır. Sayfa JavaScript hatası verirse test kalır.
+
+Hata avındaki hatalar bilerek bırakıldı. Biri düzeltilirse test kalır.
+
+## Çalıştırma
+
+Node.js 20+ ve Python 3 gerekir.
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+GitHub Actions push ve pull request'lerde repodaki `index.html`'i, her sabah da yayındaki siteyi test eder. Rapor, çalışmanın dosyalarına eklenir.

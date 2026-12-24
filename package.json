@@ -1,0 +1,17 @@
+{
+  "name": "qa-portfolio",
+  "private": true,
+  "description": "Portfolio site and the Playwright tests that check it",
+  "scripts": {
+    "test": "playwright test",
+    "test:live": "SITE_URL=https://snny-cyber.github.io/qa-portfolio/ playwright test",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
