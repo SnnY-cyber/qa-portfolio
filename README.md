@@ -13,6 +13,7 @@ Site: https://snny-cyber.github.io/qa-portfolio/
 | `tests/bug-hunt.spec.ts` | Hata avındaki 6 hata bulunuyor mu, doğru girişte boşuna hata sayılıyor mu |
 | `tests/site.spec.ts` | Sayfa içi linkler, CV dosyaları, iki dil, axe erişilebilirlik taraması, yana taşma |
 | `tests/demos.spec.ts` | Case demoları, QA rehberi ve oyun |
+| `tests/character.spec.ts` | Karakteri sürükleme, düşme, klavyeyle yürütme |
 
 Her test masaüstü ve telefon boyutunda çalışır. Sayfa JavaScript hatası verirse test kalır.
 
