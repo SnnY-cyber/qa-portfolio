@@ -90,6 +90,28 @@ footer{padding-top:18px;padding-bottom:25px;color:var(--muted)}
 .hero h1 em{font-size:1em;letter-spacing:inherit}
 @media(max-width:850px){.hero{display:block;min-height:0;padding:42px 5% 240px;background:#10283b}.hero:before{background-size:auto 300px;background-position:75% bottom}.hero:after{background:linear-gradient(180deg,#081827f5 0%,#081827e8 43%,#0818276b 63%,transparent 82%)}.hero-copy{max-width:600px}.hero h1{font-size:clamp(54px,10vw,84px)}.hero p{max-width:520px}}
 @media(max-width:560px){.hero{padding-bottom:210px}.hero:before{background-size:auto 255px}.hero .actions{gap:9px}.hero .btn{padding:11px 13px;font-size:14px}.hero-social{margin-top:16px}}
+
+/* Shared content width. Padding is calculated against the containing block. */
+html,body{width:100%;margin:0}
+.wrap,main{width:100%;max-width:none;min-width:0}
+.section,footer,.section-tint{
+  width:100%;max-width:none;min-width:0;margin:0;
+  padding:58px max(24px,calc((100% - 1120px)/2));
+}
+.section-head{width:100%;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.section-head h2,.section-head p{min-width:0;margin:0}
+.section .grid,.section .timeline,.section .about,.lab-panel{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.section .card,.section .role,.section .skill-list,.section .about-copy,.lab-panel>*{min-width:0}
+#cases>.card{display:block;width:100%;margin-bottom:12px;overflow-wrap:break-word}
+#cases summary{cursor:pointer;line-height:1.5}
+#cases .card p{margin:12px 0 0}
+#cases .repo-link{margin-top:10px}
+@media(max-width:700px){
+  .section,footer,.section-tint{padding:36px 20px}
+  .section .grid,.section .timeline,.section .about,.lab-panel{grid-template-columns:minmax(0,1fr)}
+  .section-head{display:block}
+  .section-head p{margin-top:7px}
+}
 </style></head><body>
 <div class="wrap"><header class="nav"><a class="brand" href="#top">Buğra Coşkuntuna</a>
 <div class="nav-right"><nav class="nav-links" aria-label="Main navigation">
