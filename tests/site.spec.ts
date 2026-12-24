@@ -52,3 +52,12 @@ test('CV linki her dilde kendi PDF dosyasını açıyor', async ({ portfolio }) 
   await portfolio.switchToEnglish();
   await expectPdf('Bugra_Coskuntuna_CV_EN.pdf');
 });
+
+test('paylaşım görseli yerinde ve doğru boyutta', async ({ portfolio }) => {
+  const { page } = portfolio;
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/qa-portfolio\/og\.png$/);
+  const response = await page.request.get('og.png');
+  expect(response.status()).toBe(200);
+  const png = await response.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 627]);
+});

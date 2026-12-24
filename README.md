@@ -14,6 +14,7 @@ Site: https://snny-cyber.github.io/qa-portfolio/
 | `tests/site.spec.ts` | Sayfa içi linkler, CV dosyaları, iki dil, axe erişilebilirlik taraması, yana taşma |
 | `tests/demos.spec.ts` | Case demoları, QA rehberi ve oyun |
 | `tests/character.spec.ts` | Karakteri sürükleme, düşme, klavyeyle yürütme |
+| `tests/visual-game.spec.ts` | "Ekranda ne değişti?" oyunu |
 
 Her test masaüstü ve telefon boyutunda çalışır. Sayfa JavaScript hatası verirse test kalır.
 

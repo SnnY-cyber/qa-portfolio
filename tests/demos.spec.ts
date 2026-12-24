@@ -50,3 +50,31 @@ test('oyun klavyeyle oynanıyor ve kapanıyor', async ({ portfolio }) => {
   await page.keyboard.press('Escape');
   await expect(page.locator('#hud')).toBeHidden();
 });
+
+test('her yetkinlik kendi örneğini ve çalışan bir linki açıyor', async ({ portfolio }) => {
+  const { page } = portfolio;
+  const skills = page.locator('#skL button');
+  await expect(skills).toHaveCount(7);
+  const seen = new Set<string>();
+  for (const skill of await skills.all()) {
+    await skill.click();
+    await expect(skill).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#skL button[aria-expanded="true"]')).toHaveCount(1);
+    seen.add((await page.locator('#skT').textContent())!);
+    const target = await page.locator('#skA').getAttribute('href');
+    await expect(page.locator(target!)).toHaveCount(1);
+  }
+  expect(seen.size).toBe(7);
+});
+
+for (const [width, height] of [[1366, 640], [1920, 950], [2560, 1300], [390, 800]]) {
+  test(`sahne ${width}x${height} ekranı dolduruyor ve Atakule kesilmiyor`, async ({ portfolio }) => {
+    const { page } = portfolio;
+    await page.setViewportSize({ width, height });
+    // Kulenin tepesi sahnenin 34. satırında, sağ kenardan 192 birim içeride.
+    const box = (await page.locator('#cv').boundingBox())!;
+    const unit = Math.max(box.height / 236, box.width / 1040);
+    expect(box.height - (236 - 34) * unit).toBeGreaterThanOrEqual(0);
+    expect(box.width).toBeGreaterThan(192 * unit);
+  });
+}
