@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#191d86">
 <meta property="og:title" content="Buğra Coşkuntuna | QA Engineer">
 <meta property="og:description" content="Web, API and mobile testing. Try the live demos and the bug hunt.">
-<meta property="og:url" content="https://snny-cyber.github.io/qa-portfolio/">
+<meta property="og:url" content="https://bugracoskuntuna.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://snny-cyber.github.io/qa-portfolio/og.png">
+<meta property="og:image" content="https://bugracoskuntuna.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Pixel art Ankara at dusk with Buğra Coşkuntuna, QA Engineer">
@@ -640,7 +640,7 @@ function runs(){var d=D&&D[which],h=bar('github.com/SnnY-cyber/'+(which==='bdd'?
  var ev={schedule:['zamanlanmış','scheduled'],push:['kod değişikliği','code change'],workflow_dispatch:['elle','manual'],pull_request:['pull request','pull request']};
  h+='<ul>'+(d?d.runs:[]).map(function(x){return '<li><span class="st '+(x.ok?'ok':'bad')+'">'+L(x.ok?ST.ok:ST.bad)+'</span><a href="'+esc(x.url)+'">'+when(x.at)+'</a><em>'+L(ev[x.event]||[x.event,x.event])+', '+sec(x.ms)+'</em></li>'}).join('')+'</ul>';$('wRuns').innerHTML=h;
  [['bdd','BDD'],['site','Site']].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[1];b.setAttribute('aria-pressed',o[0]===which);b.onclick=function(){which=o[0];runs();$('wRuns').querySelector('[aria-pressed=true]').focus()};$('wRuns').querySelector('.seg').appendChild(b)})}
-function dr(){rep('wBdd','bdd','qa-portfolio/reports/bdd');rep('wSite','site','qa-portfolio/reports/site');runs()}
+function dr(){rep('wBdd','bdd','bugracoskuntuna.com/reports/bdd');rep('wSite','site','bugracoskuntuna.com/reports/site');runs()}
 renders.push(dr);if(window.fetch&&location.protocol!=='file:')fetch('reports/summary.json').then(function(x){return x.ok?x.json():null}).then(function(j){D=j;dr()}).catch(function(){})})();
 
 /* ---- Skills ---- */

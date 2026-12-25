@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 15
     env:
       # Pushes and pull requests test the file in the repo. The daily run and manual runs test the live site.
-      SITE_URL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'https://snny-cyber.github.io/qa-portfolio/' || '' }}
+      SITE_URL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'https://bugracoskuntuna.com/' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

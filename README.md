@@ -2,9 +2,9 @@
 
 The portfolio site of Buğra Coşkuntuna and the Playwright tests that check it.
 
-- Site: https://snny-cyber.github.io/qa-portfolio/
-- [Latest test report](https://snny-cyber.github.io/qa-portfolio/reports/site/)
-- [BDD report](https://snny-cyber.github.io/qa-portfolio/reports/bdd/) of the [carrier app project](https://github.com/SnnY-cyber/qa-automation-projects/tree/main/playwright-bdd)
+- Site: https://bugracoskuntuna.com/
+- [Latest test report](https://bugracoskuntuna.com/reports/site/)
+- [BDD report](https://bugracoskuntuna.com/reports/bdd/) of the [carrier app project](https://github.com/SnnY-cyber/qa-automation-projects/tree/main/playwright-bdd)
 
 `index.html` is a single file. Its fonts and drawings are inside it.
 

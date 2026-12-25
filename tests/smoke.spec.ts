@@ -33,7 +33,7 @@ test('the test results are shown under projects', { tag: '@smoke' }, async ({ po
 
 test('the link preview image has the right size', { tag: '@smoke' }, async ({ portfolio }) => {
   const { page } = portfolio;
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/qa-portfolio\/og\.png$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://bugracoskuntuna.com/og.png');
   const png = await (await page.request.get('og.png')).body();
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 627]);
 });
@@ -43,5 +43,5 @@ test('a missing page answers 404 and links home', { tag: '@smoke' }, async ({ pa
   const response = await page.goto(process.env.SITE_URL ? './no-such-page' : './404.html');
   if (process.env.SITE_URL) expect(response!.status()).toBe(404);
   await expect(page.getByRole('heading', { name: '404' })).toBeVisible();
-  await expect(page.getByRole('link')).toHaveAttribute('href', '/qa-portfolio/');
+  await expect(page.getByRole('link')).toHaveAttribute('href', '/');
 });

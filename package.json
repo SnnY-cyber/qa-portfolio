@@ -4,7 +4,7 @@
   "description": "Portfolio site and the Playwright tests that check it",
   "scripts": {
     "test": "playwright test",
-    "test:live": "SITE_URL=https://snny-cyber.github.io/qa-portfolio/ playwright test",
+    "test:live": "SITE_URL=https://bugracoskuntuna.com/ playwright test",
     "typecheck": "tsc --noEmit",
     "report": "playwright show-report"
   },
