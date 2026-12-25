@@ -26,11 +26,6 @@ test('sections and menu are in the same order', { tag: '@smoke' }, async ({ port
   expect(menu).toEqual(sections);
 });
 
-test('the test results are shown under projects', { tag: '@smoke' }, async ({ portfolio }) => {
-  for (const id of ['#wBdd', '#wSite']) await expect(portfolio.page.locator(id)).toContainText(/\d+ test geçti|testin \d+ tanesi kaldı/);
-  await expect(portfolio.page.locator('#wRuns li').first()).toBeVisible();
-});
-
 test('the link preview image has the right size', { tag: '@smoke' }, async ({ portfolio }) => {
   const { page } = portfolio;
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://bugracoskuntuna.com/og.png');

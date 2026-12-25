@@ -17,7 +17,8 @@ The whole site is one file, `index.html`, with the fonts and drawings inside it.
 | `links.spec.ts` | In-page links, CV files and GitHub links |
 | `language.spec.ts` | Every text exists in Turkish and English |
 | `preferences.spec.ts` | Theme and animation settings |
-| `smoke.spec.ts` | Section order, sideways scrolling, test results, 404 page |
+| `smoke.spec.ts` | Section order, sideways scrolling, 404 page |
+| `projects.spec.ts` | Every project opens, its window has content and follows the theme |
 | `demos.spec.ts`, `rack.spec.ts`, `visual-game.spec.ts`, `character.spec.ts` | Demos, games and the pixel character |
 
 Every test runs at desktop and phone size, and fails if there is a JavaScript error or a file doesn't load.
