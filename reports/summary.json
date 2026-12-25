@@ -111,22 +111,37 @@
   ]
  },
  "bdd": {
-  "total": 8,
-  "passed": 6,
-  "failed": 2,
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
   "flaky": 0,
-  "ms": 40879,
-  "at": "2026-12-25T08:50:31.363Z",
+  "ms": 13161,
+  "at": "2026-12-25T09:05:07.131Z",
   "groups": [
    [
-    "Switching to eSIM",
-    2,
+    "Package API",
+    4,
     4
    ],
    [
-    "My line",
+    "Sign in API",
     4,
     4
+   ],
+   [
+    "Top-up API",
+    6,
+    6
+   ],
+   [
+    "Switching to eSIM",
+    8,
+    8
+   ],
+   [
+    "My line",
+    8,
+    8
    ]
   ],
   "runs": [
