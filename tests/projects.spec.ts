@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './fixtures';
 
-const projects = ['bdd', 'site-tests', 'selenium', 'jmeter', 'web-api'];
+const projects = ['bdd', 'site-tests', 'mobile', 'selenium', 'jmeter', 'web-api'];
 
 test.describe('Projects', { tag: '@smoke' }, () => {
   test('one project is open at a time and every window tab has content', async ({ portfolio }) => {
