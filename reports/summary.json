@@ -1,0 +1,142 @@
+{
+ "site": {
+  "total": 102,
+  "passed": 102,
+  "failed": 0,
+  "flaky": 0,
+  "ms": 193289,
+  "at": "2026-12-25T08:58:12.927Z",
+  "groups": [
+   [
+    "a11y.spec.ts",
+    10,
+    10
+   ],
+   [
+    "bug-hunt.spec.ts",
+    20,
+    20
+   ],
+   [
+    "character.spec.ts",
+    6,
+    6
+   ],
+   [
+    "demos.spec.ts",
+    24,
+    24
+   ],
+   [
+    "language.spec.ts",
+    4,
+    4
+   ],
+   [
+    "links.spec.ts",
+    8,
+    8
+   ],
+   [
+    "preferences.spec.ts",
+    6,
+    6
+   ],
+   [
+    "rack.spec.ts",
+    2,
+    2
+   ],
+   [
+    "smoke.spec.ts",
+    16,
+    16
+   ],
+   [
+    "visual-game.spec.ts",
+    6,
+    6
+   ]
+  ],
+  "runs": [
+   {
+    "ok": true,
+    "event": "workflow_dispatch",
+    "at": "2026-12-25T01:07:09Z",
+    "ms": 126000,
+    "url": "https://github.com/SnnY-cyber/qa-portfolio/actions/runs/51699111702"
+   },
+   {
+    "ok": true,
+    "event": "push",
+    "at": "2026-12-25T01:04:21Z",
+    "ms": 156000,
+    "url": "https://github.com/SnnY-cyber/qa-portfolio/actions/runs/51698744449"
+   },
+   {
+    "ok": true,
+    "event": "workflow_dispatch",
+    "at": "2026-12-24T12:45:50Z",
+    "ms": 125000,
+    "url": "https://github.com/SnnY-cyber/qa-portfolio/actions/runs/51587885509"
+   },
+   {
+    "ok": true,
+    "event": "push",
+    "at": "2026-12-24T12:44:08Z",
+    "ms": 92000,
+    "url": "https://github.com/SnnY-cyber/qa-portfolio/actions/runs/51587604913"
+   },
+   {
+    "ok": true,
+    "event": "workflow_dispatch",
+    "at": "2026-12-24T11:46:00Z",
+    "ms": 85000,
+    "url": "https://github.com/SnnY-cyber/qa-portfolio/actions/runs/51578266357"
+   },
+   {
+    "ok": true,
+    "event": "push",
+    "at": "2026-12-24T11:44:17Z",
+    "ms": 84000,
+    "url": "https://github.com/SnnY-cyber/qa-portfolio/actions/runs/51577990026"
+   },
+   {
+    "ok": true,
+    "event": "push",
+    "at": "2026-12-24T11:25:54Z",
+    "ms": 64000,
+    "url": "https://github.com/SnnY-cyber/qa-portfolio/actions/runs/51575068089"
+   }
+  ]
+ },
+ "bdd": {
+  "total": 8,
+  "passed": 6,
+  "failed": 2,
+  "flaky": 0,
+  "ms": 40879,
+  "at": "2026-12-25T08:50:31.363Z",
+  "groups": [
+   [
+    "Switching to eSIM",
+    2,
+    4
+   ],
+   [
+    "My line",
+    4,
+    4
+   ]
+  ],
+  "runs": [
+   {
+    "ok": true,
+    "event": "push",
+    "at": "2026-12-25T08:51:17Z",
+    "ms": 47000,
+    "url": "https://github.com/SnnY-cyber/qa-automation-projects/actions/runs/51758265825"
+   }
+  ]
+ }
+}

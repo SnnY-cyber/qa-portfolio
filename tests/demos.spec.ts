@@ -1,13 +1,13 @@
 import { test, expect } from './fixtures';
 
-test('çöken uygulama kapatıp açınca düzelmiyor, veri silinince düzeliyor', async ({ portfolio }) => {
+test('eSIM crash: a restart does not help, clearing the data does', { tag: '@demo' }, async ({ portfolio }) => {
   const demo = portfolio.page.locator('#case-crash');
   const status = demo.getByRole('status');
   const press = (name: string) => demo.getByRole('button', { name }).click();
   await press('Ekranda bekle');
   await expect(status).toContainText('Çöktü');
   const screen = await demo.locator('#crP').boundingBox();
-  expect(screen!.width, 'Çöken telefon ekranı ezilmemeli').toBeGreaterThan(100);
+  expect(screen!.width, 'The crashed phone screen should keep its size').toBeGreaterThan(100);
   await press('Kapatıp aç');
   await expect(status).toContainText('Yine çökme ekranı');
   await press('Verileri sıfırla');
@@ -23,7 +23,7 @@ test('çöken uygulama kapatıp açınca düzelmiyor, veri silinince düzeliyor'
   await expect(demo.locator('#crD')).toContainText('tekrar uygulamaya döndürüyor');
 });
 
-test('yük demosu sınırın 150 kullanıcıda aşıldığını gösteriyor', async ({ portfolio }) => {
+test('load test: the limit is broken at 150 users', { tag: '@demo' }, async ({ portfolio }) => {
   const demo = portfolio.page.locator('#case-load');
   const slider = demo.getByRole('slider');
   await slider.fill('2');
@@ -37,7 +37,7 @@ test('yük demosu sınırın 150 kullanıcıda aşıldığını gösteriyor', as
   await expect(demo.locator('#ldE')).toHaveText('%48,2');
 });
 
-test('beş kullanıcıda toplam 13 hata var', async ({ portfolio }) => {
+test('demo store: the five users add up to 13 bugs', { tag: '@demo' }, async ({ portfolio }) => {
   const demo = portfolio.page.locator('#case-users');
   let bugs = 0;
   for (const user of await demo.locator('#usSeg button').all()) {
@@ -48,7 +48,7 @@ test('beş kullanıcıda toplam 13 hata var', async ({ portfolio }) => {
   expect(bugs).toBe(13);
 });
 
-test('Chrome uyarısı kapanınca 6 sahte alarm gidiyor', async ({ portfolio }) => {
+test('demo store: turning the Chrome warning off removes 6 false alarms', { tag: '@demo' }, async ({ portfolio }) => {
   const demo = portfolio.page.locator('#case-popup');
   await demo.getByRole('button', { name: 'Açık' }).click();
   await expect(demo.locator('#ppN .f')).toHaveCount(6);
@@ -57,7 +57,7 @@ test('Chrome uyarısı kapanınca 6 sahte alarm gidiyor', async ({ portfolio }) 
   await expect(demo.locator('#ppN .r')).toHaveCount(13);
 });
 
-test('maskesiz ekran görüntüsü yanlış alarm veriyor', async ({ portfolio }) => {
+test('screenshots: an unmasked cart count is a false alarm', { tag: '@demo' }, async ({ portfolio }) => {
   const demo = portfolio.page.locator('#case-visual');
   await demo.getByRole('button', { name: 'Maskesiz' }).click();
   await expect(demo.locator('#vsSay')).toContainText('yanlış alarm');
@@ -65,7 +65,7 @@ test('maskesiz ekran görüntüsü yanlış alarm veriyor', async ({ portfolio }
   await expect(demo.locator('#vsSay')).toContainText('Geçti');
 });
 
-test('QA rehberi açılıyor, sayfayı test ediyor ve Escape ile kapanıyor', async ({ portfolio }) => {
+test('guide: tests the page and closes with Escape', { tag: '@demo' }, async ({ portfolio }) => {
   await portfolio.page.getByRole('button', { name: 'QA rehberini aç' }).click();
   const guide = portfolio.page.getByRole('dialog', { name: 'QA rehberi' });
   await guide.getByRole('button', { name: 'Bu sayfayı test et' }).click();
@@ -74,12 +74,12 @@ test('QA rehberi açılıyor, sayfayı test ediyor ve Escape ile kapanıyor', as
   await expect(guide).toBeHidden();
 });
 
-test('oyun klavyeyle oynanıyor ve kapanıyor', async ({ portfolio }) => {
+test('game: can be played and closed with the keyboard', { tag: '@demo' }, async ({ portfolio }) => {
   const { page } = portfolio;
   await page.getByRole('button', { name: 'Oyna: hata kodlarını yakala' }).click();
   await expect(page.locator('#hud')).toBeVisible();
   await expect(page.locator('#cv')).toBeFocused();
-  // Kodlar rastgele geliyor. Sırayla hepsini vurunca puan er geç artmalı.
+  // The codes are random. Hitting every one of them has to score sooner or later.
   await expect(async () => {
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Space');
@@ -89,7 +89,7 @@ test('oyun klavyeyle oynanıyor ve kapanıyor', async ({ portfolio }) => {
   await expect(page.locator('#hud')).toBeHidden();
 });
 
-test('her yetkinlik kendi örneğini ve çalışan bir linki açıyor', async ({ portfolio }) => {
+test('skills: each one opens its own example and link', { tag: '@demo' }, async ({ portfolio }) => {
   const { page } = portfolio;
   const skills = page.locator('#skL button');
   await expect(skills).toHaveCount(8);
@@ -107,10 +107,10 @@ test('her yetkinlik kendi örneğini ve çalışan bir linki açıyor', async ({
 });
 
 for (const [width, height] of [[1366, 640], [1920, 950], [2560, 1300], [390, 800]]) {
-  test(`sahne ${width}x${height} ekranı dolduruyor ve Atakule kesilmiyor`, async ({ portfolio }) => {
+  test(`scene: the tower is not cut off at ${width}x${height}`, { tag: '@demo' }, async ({ portfolio }) => {
     const { page } = portfolio;
     await page.setViewportSize({ width, height });
-    // Kulenin tepesi sahnenin 34. satırında, sağ kenardan 192 birim içeride.
+    // The tower top is on row 34 of the scene, 192 units in from the right edge.
     const box = (await page.locator('#cv').boundingBox())!;
     const unit = Math.max(box.height / 236, box.width / 1040);
     expect(box.height - (236 - 34) * unit).toBeGreaterThanOrEqual(0);

@@ -1,12 +1,12 @@
 import { test, expect } from './fixtures';
 
-test.describe('Ekranda ne değişti?', () => {
-  test('4 fark bulunuyor, düzeltince ekranlar aynı oluyor', async ({ portfolio }) => {
+test.describe('Visual regression game', { tag: '@lab' }, () => {
+  test('all 4 differences can be found and the fixed build matches', async ({ portfolio }) => {
     const { page } = portfolio;
     const game = page.locator('#visual-game');
     await expect(game.locator('#vrP')).not.toHaveText(/^0 px/);
 
-    // Farklar rastgele. 8 bölgenin hepsine tıklayınca 4 fark ve 4 yanlış alarm çıkmalı.
+    // The differences are random, so press each of the 8 areas until all 4 are found.
     const areas = game.locator('#vrH button');
     await expect(areas).toHaveCount(8);
     for (let i = 0; i < 8 && (await game.locator('#vrN').textContent()) !== '4 / 4'; i++) await areas.nth(i).press('Enter');
@@ -18,7 +18,7 @@ test.describe('Ekranda ne değişti?', () => {
     await expect(game.locator('#vrP')).toHaveText(/^0 px/);
   });
 
-  test('her değişiklik piksel farkında görünüyor', async ({ portfolio }) => {
+  test('every round changes some pixels', async ({ portfolio }) => {
     const { page } = portfolio;
     for (let round = 0; round < 6; round++) {
       await page.locator('#vrX').click();
@@ -27,7 +27,7 @@ test.describe('Ekranda ne değişti?', () => {
     }
   });
 
-  test('çizgiyi sürüklemek tıklama sayılmıyor', async ({ portfolio }) => {
+  test('dragging the divider does not count as a click', async ({ portfolio }) => {
     const { page } = portfolio;
     const screen = page.locator('#vrS');
     await screen.scrollIntoViewIfNeeded();

@@ -1,33 +1,38 @@
 # QA portfolio
 
-Buğra Coşkuntuna'nın portfolyo sitesi ve siteyi kontrol eden Playwright testleri.
+The portfolio site of Buğra Coşkuntuna and the Playwright tests that check it.
 
-Site: https://snny-cyber.github.io/qa-portfolio/
+- Site: https://snny-cyber.github.io/qa-portfolio/
+- [Latest test report](https://snny-cyber.github.io/qa-portfolio/reports/site/)
+- [BDD report](https://snny-cyber.github.io/qa-portfolio/reports/bdd/) of the [carrier app project](https://github.com/SnnY-cyber/qa-automation-projects/tree/main/playwright-bdd)
 
-`index.html` tek dosyadır. Yazı tipleri ve çizimler içindedir, dışarıdan bir şey yüklemez.
+`index.html` is a single file. Its fonts and drawings are inside it.
 
-## Testler
+## Tests
 
-| Dosya | Ne kontrol ediyor |
+| File | What it checks |
 |---|---|
-| `tests/bug-hunt.spec.ts` | Hata avındaki 6 hata bulunuyor mu, doğru girişte boşuna hata sayılıyor mu |
-| `tests/site.spec.ts` | Sayfa içi linkler, CV dosyaları, iki dil, axe erişilebilirlik taraması, yana taşma |
-| `tests/demos.spec.ts` | Case demoları, QA rehberi ve oyun |
-| `tests/character.spec.ts` | Karakteri sürükleme, düşme, klavyeyle yürütme |
-| `tests/visual-game.spec.ts` | "Ekranda ne değişti?" oyunu |
+| `bug-hunt.spec.ts` | All 6 bugs in the bug hunt can be reproduced, and valid input isn't counted as a bug |
+| `a11y.spec.ts` | axe scan for WCAG 2.2 AA, in both languages and both themes |
+| `links.spec.ts` | In-page links, CV files and GitHub links |
+| `language.spec.ts` | Every text exists in Turkish and English |
+| `preferences.spec.ts` | Theme and animation settings |
+| `smoke.spec.ts` | Section order, sideways scrolling, test results, 404 page |
+| `demos.spec.ts`, `rack.spec.ts`, `visual-game.spec.ts`, `character.spec.ts` | Demos, games and the pixel character |
 
-Her test masaüstü ve telefon boyutunda çalışır. Sayfa JavaScript hatası verirse test kalır.
+Each test runs at desktop and phone size. It also fails if the page throws a JavaScript error or one of its files doesn't load.
 
-Hata avındaki hatalar bilerek bırakıldı. Biri düzeltilirse test kalır.
+The bugs in the bug hunt are there on purpose. Fixing one makes its test fail.
 
-## Çalıştırma
+## Run
 
-Node.js 20+ ve Python 3 gerekir.
+Requires Node.js 20+ and Python 3.
 
 ```bash
 npm install
 npx playwright install chromium
 npm test
+npm run test:live   # tests the live site
 ```
 
-GitHub Actions push ve pull request'lerde repodaki `index.html`'i, her sabah da yayındaki siteyi test eder. Rapor, çalışmanın dosyalarına eklenir.
+GitHub Actions tests `index.html` on every push and the live site every morning, then publishes the site with both reports.

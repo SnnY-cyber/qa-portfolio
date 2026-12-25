@@ -23,9 +23,16 @@ export class PortfolioPage {
     this.bugList = page.locator('#bugs');
   }
 
-  async open() {
+  async open(language: 'tr' | 'en' = 'tr') {
     await this.page.goto('./');
     await expect(this.page.getByRole('heading', { level: 1 })).toHaveText('QA Engineer');
+    if (language === 'en') await this.switchToEnglish();
+  }
+
+  /** Saves a preference the way the page does and loads the page again. */
+  async reloadWith(preferences: Record<string, string>) {
+    await this.page.evaluate((values) => Object.entries(values).forEach(([key, value]) => localStorage.setItem(`portfolio-${key}`, value)), preferences);
+    await this.page.reload();
   }
 
   async fillTopUp({ phone = '5550000000', amount = '100', terms = true } = {}) {

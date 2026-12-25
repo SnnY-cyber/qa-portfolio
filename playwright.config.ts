@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// SITE_URL verilirse yayındaki site, verilmezse bu klasördeki index.html test edilir.
+// Tests the live site when SITE_URL is set, and index.html in this folder when it isn't.
 const live = process.env.SITE_URL || undefined;
 const channel = process.env.PW_CHANNEL;
 
@@ -9,7 +9,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'test-results/results.json' }]],
   use: {
     baseURL: live ?? 'http://127.0.0.1:4173/',
     trace: 'retain-on-failure',
