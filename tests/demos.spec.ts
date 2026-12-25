@@ -4,7 +4,7 @@ test('çöken uygulama kapatıp açınca düzelmiyor, veri silinince düzeliyor'
   const demo = portfolio.page.locator('#case-crash');
   const status = demo.getByRole('status');
   const press = (name: string) => demo.getByRole('button', { name }).click();
-  await press('Sayfada bekle');
+  await press('Ekranda bekle');
   await expect(status).toContainText('Çöktü');
   const screen = await demo.locator('#crP').boundingBox();
   expect(screen!.width, 'Çöken telefon ekranı ezilmemeli').toBeGreaterThan(100);
@@ -12,11 +12,15 @@ test('çöken uygulama kapatıp açınca düzelmiyor, veri silinince düzeliyor'
   await expect(status).toContainText('Yine çökme ekranı');
   await press('Verileri sıfırla');
   await expect(status).toContainText('tekrar açıldı');
-  await press('Sayfada bekle');
+  await press('Ekranda bekle');
   await expect(status).toContainText('Çöktü');
   await press('Silip yeniden yükle');
   await expect(demo.locator('#crL li')).toContainText([/^Olmadı/, /^Kurtardı/, /^Kurtardı/]);
-  await expect(status).toContainText('kayıtlı verisini siliyor');
+  await expect(status).toContainText('telefondaki verisini siliyor');
+
+  await press('Arkada ne oldu');
+  await press('Deeplink');
+  await expect(demo.locator('#crD')).toContainText('tekrar uygulamaya döndürüyor');
 });
 
 test('yük demosu sınırın 150 kullanıcıda aşıldığını gösteriyor', async ({ portfolio }) => {
