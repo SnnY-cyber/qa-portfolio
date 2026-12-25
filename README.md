@@ -2,9 +2,9 @@
 
 My portfolio site and the Playwright tests I wrote for it.
 
-- Site: https://bugracoskuntuna.com/
-- [Latest test report](https://bugracoskuntuna.com/reports/site/)
-- [BDD report](https://bugracoskuntuna.com/reports/bdd/) of the [carrier app project](https://github.com/SnnY-cyber/qa-automation-projects/tree/main/playwright-bdd)
+- Site: https://www.bugracoskuntuna.com/
+- [Latest test report](https://www.bugracoskuntuna.com/reports/site/)
+- [BDD report](https://www.bugracoskuntuna.com/reports/bdd/) of the [carrier app project](https://github.com/SnnY-cyber/qa-automation-projects/tree/main/playwright-bdd)
 
 The whole site is one file, `index.html`, with the fonts and drawings inside it.
 

@@ -28,7 +28,7 @@ test('sections and menu are in the same order', { tag: '@smoke' }, async ({ port
 
 test('the link preview image has the right size', { tag: '@smoke' }, async ({ portfolio }) => {
   const { page } = portfolio;
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://bugracoskuntuna.com/og.png');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://www.bugracoskuntuna.com/og.png');
   const png = await (await page.request.get('og.png')).body();
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 627]);
 });
