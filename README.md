@@ -1,12 +1,12 @@
 # QA portfolio
 
-The portfolio site of Buğra Coşkuntuna and the Playwright tests that check it.
+My portfolio site and the Playwright tests I wrote for it.
 
 - Site: https://bugracoskuntuna.com/
 - [Latest test report](https://bugracoskuntuna.com/reports/site/)
 - [BDD report](https://bugracoskuntuna.com/reports/bdd/) of the [carrier app project](https://github.com/SnnY-cyber/qa-automation-projects/tree/main/playwright-bdd)
 
-`index.html` is a single file. Its fonts and drawings are inside it.
+The whole site is one file, `index.html`, with the fonts and drawings inside it.
 
 ## Tests
 
@@ -20,9 +20,9 @@ The portfolio site of Buğra Coşkuntuna and the Playwright tests that check it.
 | `smoke.spec.ts` | Section order, sideways scrolling, test results, 404 page |
 | `demos.spec.ts`, `rack.spec.ts`, `visual-game.spec.ts`, `character.spec.ts` | Demos, games and the pixel character |
 
-Each test runs at desktop and phone size. It also fails if the page throws a JavaScript error or one of its files doesn't load.
+Every test runs at desktop and phone size, and fails if there is a JavaScript error or a file doesn't load.
 
-The bugs in the bug hunt are there on purpose. Fixing one makes its test fail.
+I left the bug hunt's bugs in on purpose. If one gets fixed, its test fails.
 
 ## Run
 
@@ -35,4 +35,4 @@ npm test
 npm run test:live   # tests the live site
 ```
 
-GitHub Actions tests `index.html` on every push and the live site every morning, then publishes the site with both reports.
+GitHub Actions runs the tests on every push, and on the live site every morning. Then it publishes the site with both reports.
