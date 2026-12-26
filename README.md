@@ -19,6 +19,7 @@ The whole site is one file, `index.html`, with the fonts and drawings inside it.
 | `preferences.spec.ts` | Theme and animation settings |
 | `smoke.spec.ts` | Section order, sideways scrolling, 404 page |
 | `projects.spec.ts` | Every project opens, its window has content and follows the theme |
+| `scene.spec.ts` | Clicking Atakule recolours its lights and nothing else |
 | `demos.spec.ts`, `rack.spec.ts`, `visual-game.spec.ts`, `character.spec.ts` | Demos, games and the pixel character |
 
 Every test runs at desktop and phone size, and fails if there is a JavaScript error or a file doesn't load.
