@@ -904,5 +904,12 @@ $('theme').onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'li
 apply();
 })();
 </script>
+<script>
+// Visitor counter. Skips automated browsers and copies of the page outside the real site.
+if(/^(www\.)?bugracoskuntuna\.com$/.test(location.hostname)&&!navigator.webdriver){
+var counter=document.createElement('script');counter.async=true;
+counter.dataset.goatcounter='https://snny.goatcounter.com/count';
+counter.src='https://gc.zgo.at/count.js';document.body.append(counter)}
+</script>
 </body>
 </html>
